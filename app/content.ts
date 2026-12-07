@@ -8,7 +8,7 @@ export const PROFILE = {
 export const EXTRACTED_WORK_EXPERIENCE = [
   {
     "id": "work-1",
-    "title": "Test Engineer",
+    "title": "Software Engineer in Test",
     "company": "DonTouch SA",
     "location": "Lugano",
     "start": "2026-03",
