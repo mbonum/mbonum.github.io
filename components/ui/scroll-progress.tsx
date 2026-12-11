@@ -23,7 +23,6 @@ export function ScrollProgress({
 }: ScrollProgressProps) {
 	const { scrollYProgress } = useScroll({
 		container: containerRef,
-		layoutEffect: containerRef !== undefined,
 	});
 
 	const scaleX = useSpring(scrollYProgress, {
