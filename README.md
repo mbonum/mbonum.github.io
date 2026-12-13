@@ -7,9 +7,9 @@ Live site: [https://mgb.is-a.dev](https://mgb.is-a.dev)
 ## Features
 
 - Minimal one-page portfolio layout
-- Blog support with MDX
+- Writing support with MDX
 - Responsive and accessible design
-- Content sync from a local CV and Obsidian vault (optional)
+- Content sync from a local Obsidian vault (optional)
 
 ## Getting Started
 
@@ -24,14 +24,14 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Content Sync (local)
 
-To regenerate site content from your own CV and blog sources, set paths via environment variables and run the sync script:
+Writing posts live in your Obsidian vault as markdown. Set the source path, then run `pnpm publish:site` (sync + build) to regenerate the article pages under `app/blog/` and the homepage writing list in `app/blog-index.ts` — both are generated, do not edit them manually:
 
 ```bash
-export CV_PATH=/path/to/your/cv.md
 export OBSIDIAN_PUBLIC_DIR=/path/to/your/public/notes
-pnpm sync:content
-pnpm build
+pnpm publish:site
 ```
+
+Posts can set `title`, `description`, and `date` via frontmatter. Without them, the title falls back to the first heading or filename, the description to the first paragraph, and the date to the file's modification time. The profile summary lives in `app/content.ts` (hand-maintained).
 
 Commit the generated files under `app/` before pushing if you want them published on GitHub Pages.
 
@@ -43,7 +43,7 @@ The site supports free, privacy-friendly aggregate analytics through Cloudflare 
 NEXT_PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN=your-cloudflare-token
 ```
 
-When the token is missing, the analytics script is not rendered. Blog article opens appear in Cloudflare as page views for `/blog/...` paths.
+When the token is missing, the analytics script is not rendered. Writing article opens appear in Cloudflare as page views for `/blog/...` paths.
 
 ## Deployment
 

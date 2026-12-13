@@ -2,15 +2,15 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-test("homepage omits skills and education, and renders work experience without links", async () => {
+test("homepage omits skills, education, and work experience", async () => {
 	const page = await readFile("app/page.tsx", "utf8");
 
 	assert.doesNotMatch(page, /SKILLS/);
 	assert.doesNotMatch(page, />Skills</);
 	assert.doesNotMatch(page, /EDUCATION/);
 	assert.doesNotMatch(page, />Education</);
-	assert.doesNotMatch(page, /href=\{job\.link\}/);
-	assert.doesNotMatch(page, /\bexternal\b/);
+	assert.doesNotMatch(page, /WORK_EXPERIENCE/);
+	assert.doesNotMatch(page, />Work Experience</);
 });
 
 test("blog layout has no copy-url action", async () => {
@@ -21,11 +21,12 @@ test("blog layout has no copy-url action", async () => {
 	assert.doesNotMatch(layout, />URL</);
 });
 
-test("homepage only renders the blog section when posts exist", async () => {
+test("homepage only renders the writing section when posts exist", async () => {
 	const page = await readFile("app/page.tsx", "utf8");
 
 	assert.match(page, /BLOG_POSTS\.length > 0 \?/);
-	assert.match(page, /<h3 className="mb-5 text-lg font-medium">Blog<\/h3>/);
+	assert.match(page, /<h3 className="mb-5 text-lg font-medium">Writing<\/h3>/);
+	assert.doesNotMatch(page, />Blog<\/h3>/);
 });
 
 test("root layout keeps footer at the viewport bottom on short pages", async () => {
@@ -34,24 +35,6 @@ test("root layout keeps footer at the viewport bottom on short pages", async () 
 	assert.match(layout, /<main className="relative mx-auto w-full max-w-screen-sm flex-1/);
 	assert.match(layout, /<Footer \/>/);
 	assert.doesNotMatch(layout, /\{children\}\s*<Footer \/>/);
-});
-
-test("generated work experience dates use YYYY-MM format", async () => {
-	const generated = await readFile("app/generated-content.ts", "utf8");
-
-	assert.match(generated, /"start": "2026-03"/);
-	assert.match(generated, /"end": "2026-03"/);
-	assert.doesNotMatch(generated, /"start": "\d{2}\/\d{4}"/);
-	assert.doesNotMatch(generated, /"end": "\d{2}\/\d{4}"/);
-});
-
-test("homepage formats work experience date ranges for readability", async () => {
-	const page = await readFile("app/page.tsx", "utf8");
-
-	assert.match(page, /function formatWorkDate/);
-	assert.match(page, /formatWorkDate\(job\.start\)/);
-	assert.match(page, /formatWorkDate\(job\.end\)/);
-	assert.doesNotMatch(page, /\{job\.start\} - \{job\.end\}/);
 });
 
 test("contact email is masked on the homepage", async () => {

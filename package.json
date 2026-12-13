@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "publish:site": "pnpm sync:content && pnpm build",
     "start": "next start",
     "lint": "eslint .",
     "test:content": "node --test scripts/content-sync.test.mjs",

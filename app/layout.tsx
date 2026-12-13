@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     default: 'Mirko Bonomi',
     template: '%s | Mirko Bonomi',
   },
-  description: 'Personal website and blog of Mirko Bonomi.',
+  description: 'Personal website and writing of Mirko Bonomi.',
   icons: {
     icon: [
       {

@@ -3,17 +3,15 @@ import path from 'node:path';
 import {
 	extractBlogMetadata,
 	GENERATED_NOTICE,
-	parseCv,
+	renderBlogIndex,
 	renderBlogPage,
-	renderGeneratedContent,
 } from './content-sync-lib.mjs';
 
 const repoRoot = process.cwd();
-const cvPath = process.env.CV_PATH ?? '/home/mb/Documents/cv/cv.md';
 const blogSourceDir =
 	process.env.OBSIDIAN_PUBLIC_DIR ?? '/home/mb/Documents/ObsidianVault/Public';
 const blogOutputDir = path.join(repoRoot, 'app/blog');
-const generatedContentPath = path.join(repoRoot, 'app/generated-content.ts');
+const blogIndexPath = path.join(repoRoot, 'app/blog-index.ts');
 
 async function readBlogPosts() {
 	const entries = await readdir(blogSourceDir, { withFileTypes: true });
@@ -71,14 +69,12 @@ async function writeBlogPosts(posts) {
 }
 
 async function main() {
-	const [cvMarkdown, posts] = await Promise.all([readFile(cvPath, 'utf8'), readBlogPosts()]);
-	const cv = parseCv(cvMarkdown);
+	const posts = await readBlogPosts();
 
-	await writeFile(generatedContentPath, renderGeneratedContent({ cv, posts }));
 	await writeBlogPosts(posts);
+	await writeFile(blogIndexPath, renderBlogIndex(posts));
 
 	console.log('Synced ' + posts.length + ' blog post(s) from ' + blogSourceDir);
-	console.log('Synced CV content from ' + cvPath);
 }
 
 main().catch((error) => {

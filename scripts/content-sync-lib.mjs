@@ -77,155 +77,10 @@ export function extractBlogMetadata({ filename, content, mtime }) {
 	};
 }
 
-function sectionAfter(markdown, heading) {
-	const escaped = heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-	const match = markdown.match(
-		new RegExp(`\\*\\*${escaped}\\*\\*\\s*\\n([\\s\\S]*?)(?=\\n[ \\t]*-{3,}[ \\t]*\\n|$)`, "i"),
-	);
-	return match?.[1]?.trim() ?? "";
-}
-
-function compactLines(value) {
-	return value
-		.split("\n")
-		.map((line) => line.trim())
-		.filter(Boolean);
-}
-
-const MONTH_NUMBERS = {
-	jan: "01",
-	feb: "02",
-	mar: "03",
-	apr: "04",
-	may: "05",
-	jun: "06",
-	jul: "07",
-	aug: "08",
-	sep: "09",
-	oct: "10",
-	nov: "11",
-	dec: "12",
-};
-
-const WORK_DATE_TOKEN =
-	/(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4}|\d{2}\/\d{4}/i;
-
-function formatWorkDate(value) {
-	const trimmed = value.trim();
-	const monthYear = trimmed.match(/^(\d{2})\/(\d{4})$/);
-	if (monthYear) {
-		const [, month, year] = monthYear;
-		return `${year}-${month}`;
-	}
-
-	const namedMonthYear = trimmed.match(/^([A-Za-z]{3,9})\s+(\d{4})$/);
-	if (namedMonthYear) {
-		const [, monthName, year] = namedMonthYear;
-		const month = MONTH_NUMBERS[monthName.slice(0, 3).toLowerCase()];
-		if (month) {
-			return `${year}-${month}`;
-		}
-	}
-
-	if (/^present$/i.test(trimmed)) {
-		return "Present";
-	}
-
-	return trimmed;
-}
-
-export function parseCv(markdown) {
-	const summary = sectionAfter(markdown, "SUMMARY").replace(/\s+/g, " ").trim();
-	const work = sectionAfter(markdown, "WORK EXPERIENCE");
-	const education = sectionAfter(markdown, "EDUCATION");
-	const skills = sectionAfter(markdown, "SKILLS");
-
-	return {
-		summary,
-		workExperience: parseWorkExperience(work),
-		education: parseEducation(education),
-		skills: compactLines(skills).map((line) => line.replace(/^- /, "")),
-	};
-}
-
-function parseWorkExperience(section) {
-	const entries = section
-		.split(/\n(?=\*\*[^*]+\*\*,)/)
-		.map((entry) => entry.trim())
-		.filter(Boolean);
-
-	return entries.map((entry, index) => {
-		const [headerRaw, ...descParts] = entry.split(/\n\n+/);
-		const headerStr = headerRaw.replace(/\n/g, " ");
-		const match = headerStr.match(/^\*\*(.+?)\*\*,\s*(.+?),\s*(.+)$/);
-		const [, title = "", company = "", rawPeriod = ""] = match ?? [];
-
-		let location = "";
-		let period = rawPeriod;
-		const dateMatch = rawPeriod.match(WORK_DATE_TOKEN);
-		if (dateMatch?.index !== undefined) {
-			location = rawPeriod.slice(0, dateMatch.index).trim();
-			period = rawPeriod.slice(dateMatch.index).trim();
-		} else {
-			if (/[0-9]/.test(rawPeriod)) {
-				period = rawPeriod;
-			} else {
-				location = rawPeriod;
-				period = "";
-			}
-		}
-
-		const range = period.split("-", 2);
-		const [start = "", end = ""] = range;
-
-		const description = descParts.join("\n\n").trim();
-
-		return {
-			id: `work-${index + 1}`,
-			title: title.trim(),
-			company: company.trim(),
-			location: location.trim(),
-			start: formatWorkDate(start),
-			end: formatWorkDate(end || "Present"),
-			description,
-			link: "#",
-		};
-	});
-}
-
-function parseEducation(section) {
-	const lines = compactLines(section);
-	const entries = [];
-
-	for (let index = 0; index < lines.length; index += 1) {
-		const line = lines[index];
-		const school = line.match(/^\*\*(.+?)\*\*(.*)$/);
-		if (!school) {
-			continue;
-		}
-		entries.push({
-			id: `education-${entries.length + 1}`,
-			school: school[1].trim(),
-			location: school[2].trim(),
-			detail: lines[index + 1] ?? "",
-		});
-	}
-
-	return entries;
-}
-
-export function renderGeneratedContent({ cv, posts }) {
+export function renderBlogIndex(posts) {
 	return `// ${GENERATED_NOTICE}
 
-export const PROFILE = ${JSON.stringify({ summary: cv.summary }, null, 2)} as const;
-
-export const GENERATED_WORK_EXPERIENCE = ${JSON.stringify(cv.workExperience, null, 2)} as const;
-
-export const GENERATED_EDUCATION = ${JSON.stringify(cv.education, null, 2)} as const;
-
-export const GENERATED_SKILLS = ${JSON.stringify(cv.skills, null, 2)} as const;
-
-export type GeneratedBlogPost = {
+export type BlogPost = {
   title: string;
   description: string;
   link: string;
@@ -233,7 +88,7 @@ export type GeneratedBlogPost = {
   date: string;
 };
 
-export const GENERATED_BLOG_POSTS: readonly GeneratedBlogPost[] = ${JSON.stringify(
+export const BLOG_POSTS: readonly BlogPost[] = ${JSON.stringify(
 		posts.map((post, index) => ({
 			title: post.title,
 			description: post.description,

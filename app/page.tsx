@@ -10,13 +10,7 @@ import {
 } from '@/components/ui/morphing-dialog'
 import { XIcon } from 'lucide-react'
 import { motion } from 'motion/react'
-import {
-  BLOG_POSTS,
-  PROJECTS,
-  SOCIAL_LINKS,
-  SUMMARY,
-  WORK_EXPERIENCE,
-} from './data'
+import { BLOG_POSTS, PROJECTS, SOCIAL_LINKS, SUMMARY } from './data'
 
 const VARIANTS_CONTAINER = {
   hidden: { opacity: 0 },
@@ -35,34 +29,6 @@ const VARIANTS_SECTION = {
 
 const TRANSITION_SECTION = {
   duration: 0.3,
-}
-
-const MONTH_LABELS = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-]
-
-function formatWorkDate(date: string) {
-  const match = /^(\d{4})-(\d{2})$/.exec(date)
-
-  if (!match) {
-    return date
-  }
-
-  const [, year, month] = match
-  const monthLabel = MONTH_LABELS[Number(month) - 1]
-
-  return monthLabel ? `${monthLabel} ${year}` : date
 }
 
 // const CONTACT_EMAIL = "mu8qqy1h9 [at] mozmail [dot] com";
@@ -207,7 +173,7 @@ export default function Personal() {
           variants={VARIANTS_SECTION}
           transition={TRANSITION_SECTION}
         >
-          <h3 className="mb-5 text-lg font-medium">Blog</h3>
+          <h3 className="mb-5 text-lg font-medium">Writing</h3>
           <div className="flex flex-col space-y-2">
             {BLOG_POSTS.map((post) => (
               <GlowCard key={post.uid} href={post.link}>
@@ -229,32 +195,6 @@ export default function Personal() {
           </div>
         </motion.section>
       ) : null}
-
-      <motion.section
-        variants={VARIANTS_SECTION}
-        transition={TRANSITION_SECTION}
-      >
-        <h3 className="mb-5 text-lg font-medium">Work Experience</h3>
-        <div className="flex flex-col space-y-2">
-          {WORK_EXPERIENCE.map((job) => (
-            <GlowCard key={job.id}>
-              <div className="relative flex w-full flex-row justify-between">
-                <div>
-                  <h4 className="font-normal dark:text-zinc-100">
-                    {job.title}
-                  </h4>
-                  <p className="text-zinc-500 dark:text-zinc-400">
-                    {job.company}
-                  </p>
-                </div>
-                <p className="text-zinc-600 dark:text-zinc-400">
-                  {formatWorkDate(job.start)} - {formatWorkDate(job.end)}
-                </p>
-              </div>
-            </GlowCard>
-          ))}
-        </div>
-      </motion.section>
 
       <motion.section
         variants={VARIANTS_SECTION}

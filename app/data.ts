@@ -1,10 +1,5 @@
-import {
-  EXTRACTED_BLOG_POSTS,
-  EXTRACTED_EDUCATION,
-  EXTRACTED_SKILLS,
-  EXTRACTED_WORK_EXPERIENCE,
-  PROFILE,
-} from "./content";
+import { BLOG_POSTS } from "./blog-index";
+import { PROFILE } from "./content";
 
 type Project = {
   name: string
@@ -40,10 +35,7 @@ export const PROJECTS: Project[] = [
 ]
 
 export const SUMMARY = PROFILE.summary;
-export const WORK_EXPERIENCE = EXTRACTED_WORK_EXPERIENCE;
-export const EDUCATION = EXTRACTED_EDUCATION;
-export const SKILLS = EXTRACTED_SKILLS;
-export const BLOG_POSTS = EXTRACTED_BLOG_POSTS;
+export { BLOG_POSTS };
 
 export const SOCIAL_LINKS: SocialLink[] = [
   {

@@ -28,7 +28,7 @@ export function Header() {
               className="text-zinc-600 dark:text-zinc-500 text-sm"
               delay={0.5}
             >
-              Software Engineer
+              Software Engineer / Applied AI
             </TextEffect>
           </span>
         </Link>
