@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/morphing-dialog'
 import { XIcon } from 'lucide-react'
 import { motion } from 'motion/react'
+import Image from 'next/image'
 import { BLOG_POSTS, PROJECTS, SOCIAL_LINKS, SUMMARY } from './data'
 
 const VARIANTS_CONTAINER = {
@@ -33,11 +34,12 @@ const TRANSITION_SECTION = {
 
 // const CONTACT_EMAIL = "mu8qqy1h9 [at] mozmail [dot] com";
 
-type ProjectVideoProps = {
+type ProjectThumbnailProps = {
   src: string
+  alt: string
 }
 
-function ProjectVideo({ src }: ProjectVideoProps) {
+function ProjectThumbnail({ src, alt }: ProjectThumbnailProps) {
   return (
     <MorphingDialog
       transition={{
@@ -47,22 +49,22 @@ function ProjectVideo({ src }: ProjectVideoProps) {
       }}
     >
       <MorphingDialogTrigger>
-        <video
+        <Image
           src={src}
-          autoPlay
-          loop
-          muted
-          className="aspect-video w-full cursor-zoom-in rounded-xl"
+          alt={alt}
+          width={1026}
+          height={1242}
+          className="h-auto w-full cursor-zoom-in rounded-xl"
         />
       </MorphingDialogTrigger>
       <MorphingDialogContainer>
-        <MorphingDialogContent className="relative aspect-video rounded-2xl bg-zinc-50 p-1 ring-1 ring-zinc-200/50 ring-inset dark:bg-zinc-950 dark:ring-zinc-800/50">
-          <video
+        <MorphingDialogContent className="relative rounded-2xl bg-zinc-50 p-1 ring-1 ring-zinc-200/50 ring-inset dark:bg-zinc-950 dark:ring-zinc-800/50">
+          <Image
             src={src}
-            autoPlay
-            loop
-            muted
-            className="aspect-video h-[50vh] w-full rounded-xl md:h-[70vh]"
+            alt={alt}
+            width={1026}
+            height={1242}
+            className="h-auto max-h-[75vh] w-auto max-w-full rounded-xl object-contain"
           />
         </MorphingDialogContent>
         <MorphingDialogClose
@@ -147,7 +149,10 @@ export default function Personal() {
             {PROJECTS.map((project) => (
               <div key={project.name} className="space-y-2">
                 <div className="relative rounded-2xl bg-zinc-50/40 p-1 ring-1 ring-zinc-200/50 ring-inset dark:bg-zinc-950/40 dark:ring-zinc-800/50">
-                  <ProjectVideo src={project.video} />
+                  <ProjectThumbnail
+                    src={project.image}
+                    alt={`Screenshot of the ${project.name} project`}
+                  />
                 </div>
                 <div className="px-1">
                   <a

@@ -5,7 +5,7 @@ type Project = {
   name: string
   description: string
   link: string
-  video: string
+  image: string
   id: string
 }
 
@@ -20,8 +20,7 @@ export const PROJECTS: Project[] = [
     description:
       'Interactive microgrid simulation: prosumers, batteries, and peer-to-peer energy trading with live KPIs (SimPy, FastAPI, React).',
     link: 'https://github.com/mbonum/microgrid-simulation',
-    video:
-      'https://public/microgrid-sim.png',
+    image: '/microgrid-sim.png',
     id: 'project1',
   },
   // {
