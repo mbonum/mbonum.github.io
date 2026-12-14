@@ -27,6 +27,10 @@ export const metadata: Metadata = {
     template: '%s | Mirko Bonomi',
   },
   description: 'Personal website and writing of Mirko Bonomi.',
+  icons: {
+    icon: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
+  },
 }
 
 const geist = Geist({
