@@ -2,6 +2,11 @@
 @plugin '@tailwindcss/typography';
 @custom-variant dark (&:is(.dark *));
 
+@theme inline {
+	--font-sans: var(--font-geist);
+	--font-mono: var(--font-geist-mono);
+}
+
 /*
   The default border color has changed to `currentColor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still

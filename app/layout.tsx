@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { MotionConfig } from 'motion/react'
 import { ThemeProvider } from 'next-themes'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from './analytics'
@@ -26,39 +27,6 @@ export const metadata: Metadata = {
     template: '%s | Mirko Bonomi',
   },
   description: 'Personal website and writing of Mirko Bonomi.',
-  icons: {
-    icon: [
-      {
-        url: 'favicon.ico',
-        type: 'image/svg+xml',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: 'favicon.ico',
-        type: 'image/svg+xml',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: 'favicon.ico',
-        sizes: '32x32',
-        type: 'image/png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: 'favicon.ico',
-        sizes: '32x32',
-        type: 'image/png',
-        media: '(prefers-color-scheme: light)',
-      },
-    ],
-    apple: [
-      {
-        url: '/favicon-civet/favicon-192x192.png',
-        sizes: '192x192',
-        type: 'image/png',
-      },
-    ],
-  },
 }
 
 const geist = Geist({
@@ -87,15 +55,15 @@ export default function RootLayout({
           storageKey="theme"
           defaultTheme="system"
         >
-          <div className="flex min-h-screen w-full flex-col font-[family-name:var(--font-inter-tight)]">
-            <main className="relative mx-auto w-full max-w-screen-sm flex-1 px-4 pt-20">
-              <Header />
-              {children}
-            </main>
-            <div className="mx-auto w-full max-w-screen-sm px-4">
+          <MotionConfig reducedMotion="user">
+            <div className="mx-auto flex min-h-screen w-full max-w-screen-sm flex-col px-4 font-sans">
+              <div className="pt-20">
+                <Header />
+              </div>
+              <main className="relative flex-1">{children}</main>
               <Footer />
             </div>
-          </div>
+          </MotionConfig>
         </ThemeProvider>
         <Analytics />
       </body>

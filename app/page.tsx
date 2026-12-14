@@ -9,7 +9,7 @@ import {
   MorphingDialogTrigger,
 } from '@/components/ui/morphing-dialog'
 import { XIcon } from 'lucide-react'
-import { motion } from 'motion/react'
+import { motion, useReducedMotion, type Variants } from 'motion/react'
 import Image from 'next/image'
 import { BLOG_POSTS, PROJECTS, SOCIAL_LINKS, SUMMARY } from './data'
 
@@ -21,11 +21,6 @@ const VARIANTS_CONTAINER = {
       staggerChildren: 0.15,
     },
   },
-}
-
-const VARIANTS_SECTION = {
-  hidden: { opacity: 0, y: 20, filter: 'blur(8px)' },
-  visible: { opacity: 1, y: 0, filter: 'blur(0px)' },
 }
 
 const TRANSITION_SECTION = {
@@ -123,15 +118,24 @@ function MagneticSocialLink({
 }
 
 export default function Personal() {
+  const reducedMotion = useReducedMotion()
+  const sectionVariants: Variants = reducedMotion
+    ? { hidden: { opacity: 0 }, visible: { opacity: 1 } }
+    : {
+        hidden: { opacity: 0, y: 20, filter: 'blur(8px)' },
+        visible: { opacity: 1, y: 0, filter: 'blur(0px)' },
+      }
+
   return (
-    <motion.main
+    <motion.div
       className="space-y-24"
       variants={VARIANTS_CONTAINER}
       initial="hidden"
       animate="visible"
     >
+      <h1 className="sr-only">Mirko Bonomi</h1>
       <motion.section
-        variants={VARIANTS_SECTION}
+        variants={sectionVariants}
         transition={TRANSITION_SECTION}
       >
         <div className="flex-1">
@@ -141,10 +145,10 @@ export default function Personal() {
 
       {PROJECTS.length > 0 ? (
         <motion.section
-          variants={VARIANTS_SECTION}
+          variants={sectionVariants}
           transition={TRANSITION_SECTION}
         >
-          <h3 className="mb-5 text-lg font-medium">Selected Projects</h3>
+          <h2 className="mb-5 text-lg font-medium">Selected Projects</h2>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             {PROJECTS.map((project) => (
               <div key={project.name} className="space-y-2">
@@ -159,9 +163,10 @@ export default function Personal() {
                     className="font-base group relative inline-block font-[450] text-zinc-900 dark:text-zinc-50"
                     href={project.link}
                     target="_blank"
+                    rel="noopener noreferrer"
                   >
                     {project.name}
-                    <span className="absolute bottom-0.5 left-0 block h-[1px] w-full max-w-0 bg-zinc-900 transition-all duration-200 group-hover:max-w-full dark:bg-zinc-50"></span>
+                    <span className="absolute bottom-0.5 left-0 block h-[1px] w-full max-w-0 bg-zinc-900 transition-[max-width] duration-200 group-hover:max-w-full dark:bg-zinc-50"></span>
                   </a>
                   <p className="text-base text-zinc-600 dark:text-zinc-400">
                     {project.description}
@@ -175,10 +180,10 @@ export default function Personal() {
 
       {BLOG_POSTS.length > 0 ? (
         <motion.section
-          variants={VARIANTS_SECTION}
+          variants={sectionVariants}
           transition={TRANSITION_SECTION}
         >
-          <h3 className="mb-5 text-lg font-medium">Writing</h3>
+          <h2 className="mb-5 text-lg font-medium">Writing</h2>
           <div className="flex flex-col space-y-2">
             {BLOG_POSTS.map((post) => (
               <GlowCard key={post.uid} href={post.link}>
@@ -202,10 +207,10 @@ export default function Personal() {
       ) : null}
 
       <motion.section
-        variants={VARIANTS_SECTION}
+        variants={sectionVariants}
         transition={TRANSITION_SECTION}
       >
-        <h3 className="mb-5 text-lg font-medium">Connect</h3>
+        <h2 className="mb-5 text-lg font-medium">Connect</h2>
         {/*<p className="mb-5 text-zinc-600 dark:text-zinc-400">
 					Feel free to contact me at{" "}
 					<span className="dark:text-zinc-300">{CONTACT_EMAIL}</span>
@@ -218,6 +223,6 @@ export default function Personal() {
           ))}
         </div>
       </motion.section>
-    </motion.main>
+    </motion.div>
   )
 }

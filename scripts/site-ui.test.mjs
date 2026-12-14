@@ -25,16 +25,32 @@ test("homepage only renders the writing section when posts exist", async () => {
 	const page = await readFile("app/page.tsx", "utf8");
 
 	assert.match(page, /BLOG_POSTS\.length > 0 \?/);
-	assert.match(page, /<h3 className="mb-5 text-lg font-medium">Writing<\/h3>/);
-	assert.doesNotMatch(page, />Blog<\/h3>/);
+	assert.match(page, /<h2 className="mb-5 text-lg font-medium">Writing<\/h2>/);
+	assert.doesNotMatch(page, />Blog<\/h2>/);
 });
 
 test("root layout keeps footer at the viewport bottom on short pages", async () => {
 	const layout = await readFile("app/layout.tsx", "utf8");
 
-	assert.match(layout, /<main className="relative mx-auto w-full max-w-screen-sm flex-1/);
+	assert.match(layout, /<main className="relative flex-1">/);
 	assert.match(layout, /<Footer \/>/);
 	assert.doesNotMatch(layout, /\{children\}\s*<Footer \/>/);
+});
+
+test("root layout gates motion behind the user preference", async () => {
+	const layout = await readFile("app/layout.tsx", "utf8");
+
+	assert.match(layout, /import \{ MotionConfig \} from ['"]motion\/react['"]/);
+	assert.match(layout, /<MotionConfig reducedMotion="user">/);
+});
+
+test("homepage keeps a single h1 and no nested main landmark", async () => {
+	const page = await readFile("app/page.tsx", "utf8");
+	const layout = await readFile("app/layout.tsx", "utf8");
+
+	assert.match(page, /<h1 className="sr-only">Mirko Bonomi<\/h1>/);
+	assert.doesNotMatch(page, /motion\.main/);
+	assert.equal((layout.match(/<main/g) ?? []).length, 1);
 });
 
 test("contact email is masked on the homepage", async () => {
@@ -49,7 +65,7 @@ test("homepage imports morphing dialog components from local UI module", async (
 	const page = await readFile("app/page.tsx", "utf8");
 
 	assert.match(page, /from ['"]@\/components\/ui\/morphing-dialog['"]/);
-	assert.match(page, /import \{ motion \} from ['"]motion\/react['"]/);
+	assert.match(page, /import \{[^}]*\bmotion\b[^}]*\} from ['"]motion\/react['"]/);
 	assert.doesNotMatch(page, /MorphingDialogTrigger,\s*\n\} from ['"]motion\/react['"]/);
 });
 

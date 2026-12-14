@@ -15,8 +15,8 @@ export function Header() {
             src="/mb-gh-profile.png"
             alt="Mirko Bonomi"
             className="size-16 rounded-full object-cover"
-            width={32}
-            height={32}
+            width={64}
+            height={64}
             loading="eager"
           />
           <span className="flex flex-col gap-1 sm:gap-0">
