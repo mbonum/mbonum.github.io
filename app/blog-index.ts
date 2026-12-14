@@ -15,12 +15,5 @@ export const BLOG_POSTS: readonly BlogPost[] = [
     "link": "/blog/homelab",
     "uid": "blog-1",
     "date": "2026-11-02"
-  },
-  {
-    "title": "Lessons",
-    "description": "Quotes to keep in mind from books.",
-    "link": "/blog/lessons",
-    "uid": "blog-2",
-    "date": "2026-10-31"
   }
 ] as const;
